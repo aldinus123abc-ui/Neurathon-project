@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeChild Tracker</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1><i class="fa-solid fa-shield-halved"></i> SafeChild Tracker</h1>
+            <div class="user-profile">
+                <div class="avatar">P</div>
+                <span>Parent's Dashboard</span>
+            </div>
+        </div>
+        
+        <nav class="navbar">
+            <button onclick="window.showSection('home')" class="active"><i class="fa-solid fa-house"></i> Home</button>
+            <button onclick="window.showSection('map')"><i class="fa-solid fa-map-location-dot"></i> Map</button>
+            <button onclick="window.showSection('video')"><i class="fa-solid fa-video"></i> Live Video</button>
+            <button onclick="window.showSection('record')"><i class="fa-solid fa-microphone"></i> Record</button>
+            <button onclick="window.showSection('warnings')"><i class="fa-solid fa-robot"></i> AI Logs</button>
+        </nav>
+    </header>
+
+    <div id="dangerPopup" class="danger-popup">
+        <div class="popup-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <h3>DANGER DETECTED!</h3>
+        <p id="danger-text">Gemini Analysis: Hazard nearby.</p>
+        <button onclick="window.closePopup()">ACKNOWLEDGE</button>
+    </div>
+
+    <div class="container">
+        
+        <div id="home" class="app-section active-section">
+            <div class="status-card">
+                <h2>Welcome, Sir / Ma'am</h2>
+                <p>Select an option from the menu above to monitor the child's goggles.</p>
+                <div class="big-icon"><i class="fa-solid fa-check-circle"></i></div>
+                <h3>System Status: Online</h3>
+                <p class="subtitle">🤖 AI Guardian is Ready</p>
+            </div>
+        </div>
+
+        <div id="map" class="app-section">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-location-dot"></i> Live Location</h2>
+                <span class="live-indicator">● LIVE</span>
+            </div>
+            <div id="map-area"></div>
+        </div>
+
+        <div id="video" class="app-section">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-eye"></i> Goggles Feed</h2>
+                <span class="live-indicator" id="live-dot">● LIVE</span>
+            </div>
+            <div class="video-container">
+                <video id="liveFeed" autoplay playsinline></video>
+                <div class="overlay-ui" id="rec-overlay"><i class="fa-solid fa-recording"></i> REC</div>
+            </div>
+            <div class="action-row">
+                <p>Streaming from Goggles Cam</p>
+                <button id="camToggleBtn" class="stop-btn" onclick="window.toggleCamera()">
+                    <i class="fa-solid fa-power-off"></i> Stop Feed
+                </button>
+            </div>
+        </div>
+
+        <div id="record" class="app-section">
+            <h2><i class="fa-solid fa-tower-broadcast"></i> Voice Instruction</h2>
+            <p id="record-status" class="status-text">Ready to transmit</p>
+            <div class="mic-wrapper">
+                <button id="micBtn" class="record-btn" onclick="window.toggleRecording()">
+                    <i class="fa-solid fa-microphone-lines"></i>
+                </button>
+            </div>
+            <p class="hint-text">Tap to record message.</p>
+        </div>
+
+        <div id="warnings" class="app-section">
+            <h2><i class="fa-solid fa-brain"></i> AI Safety Analysis</h2>
+            <p class="subtitle">Real-time processing by Google Gemini</p>
+            <div id="ai-log-list" class="log-container">
+                <div class="log-item log-safe"><strong>System:</strong> AI Scanner initialized.</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script type="importmap">
+      { "imports": { "@google/generative-ai": "https://esm.run/@google/generative-ai" } }
+    </script>
+    <script type="module" src="brain.js"></script>
+
+</body>
+</html>
